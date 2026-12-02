@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Happy Birthday Gwen Stacy 🎂</title>
+  <meta name="description" content="A little birthday surprise, made just for you." />
+  <meta property="og:title" content="Happy Birthday Gwen Stacy 🎂" />
+  <meta property="og:description" content="A little birthday surprise, made just for you." />
+  <meta property="og:image" content="images/duck-bg.jpg" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎂%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600&family=Great+Vibes&family=Lora:wght@400;500&family=Playfair+Display:wght@400;500&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      background: #000;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* ---- main scroll container ---- */
+    #main-scroll-container {
+      height: 100%;
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      background: #09090b;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #main-scroll-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* ---- sections ---- */
+    section {
+      height: 100dvh;
+      min-height: 100dvh;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+
+    section iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ===== SECTION 2 — Birthday Spiral ===== */
+    .hero-section {
+      background: #FAF9F6;
+      display: block;
+      position: relative;
+      overflow: hidden;
+      color: #111111;
+    }
+
+    /* top-left date */
+    .hero-date-label {
+      position: absolute;
+      top: max(24px, env(safe-area-inset-top));
+      left: clamp(24px, 3.6vw, 48px);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9e9b95;
+      z-index: 10;
+    }
+
+    /* bottom-right stamp */
+    .hero-made-for {
+      position: absolute;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      right: clamp(24px, 3.6vw, 48px);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #b0aca4;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      z-index: 10;
+    }
+
+    .hero-made-for:hover {
+      color: #FF9800;
+    }
+
+    /* left text column */
+    .hero-left {
+      position: absolute;
+      left: clamp(24px, 3.6vw, 48px);
+      top: clamp(72px, 13vh, 130px);
+      width: min(290px, 84vw);
+      display: flex;
+      flex-direction: column;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .hero-text-happy {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+      line-height: 0.96;
+      color: #111111;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-text-birthday {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+      line-height: 0.96;
+      color: #111111;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-text-sweety {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+      line-height: 1.02;
+      color: #FF9800;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .hero-divider {
+      width: 44px;
+      height: 2px;
+      background: #FF9800;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(12.5px, 1.05vw, 14px);
+      font-weight: 400;
+      line-height: 1.65;
+      color: #55524d;
+      max-width: 265px;
+    }
+
+    /* full-bleed spiral canvas area */
+    .hero-right {
+      position: absolute;
+      top: 208px;
+      left: 50%;
+      width: 100vw;
+      height: 300px;
+      transform: translateX(-50%) rotate(-10deg);
+      overflow: visible;
+      z-index: 3;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .hero-right.is-dragging {
+      cursor: grabbing;
+    }
+
+    .spiral-stage {
+      position: relative;
+      width: 996px;
+      height: 330px;
+      transform-origin: top left;
+      contain: layout style;
+    }
+
+    /* individual photo chip along the spiral */
+    .spiral-photo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 6px;
+      border: 1px solid rgba(20, 20, 15, 0.15);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      will-change: transform;
+      transform-origin: center center;
+      backface-visibility: hidden;
+      contain: layout style paint;
+      cursor: pointer;
+      background: rgba(20, 20, 15, 0.05);
+    }
+
+    .spiral-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.06);
+      transition: filter 0.3s ease;
+      display: block;
+      pointer-events: none;
+    }
+
+    .spiral-photo:hover img {
+      filter: grayscale(0%) contrast(1.02) saturate(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .hero-left {
+        top: 64px;
+        left: 24px;
+        width: calc(100% - 48px);
+      }
+
+      .hero-text-happy,
+      .hero-text-birthday,
+      .hero-text-sweety {
+        font-size: clamp(2.3rem, 11vw, 3.2rem);
+      }
+
+      .hero-desc {
+        font-size: 12.5px;
+        max-width: 280px;
+      }
+
+      .hero-right {
+        top: 52%;
+        width: 996px;
+        height: 270px;
+        transform: translate(-50%, -25%) rotate(-2deg);
+      }
+
+      .spiral-photo {
+        width: 74px;
+        height: 68px;
+        border-radius: 5px;
+        background: rgba(20, 20, 15, 0.1);
+      }
+    }
+
+    /* ===== SECTION 3 — Scrapbook Polaroids & Butterflies ===== */
+    .gallery-section {
+      background-color: #e9e3d5;
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .scrapbook-board {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .scrapbook-doodle {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: 1;
+    }
+
+    .scrapbook-doodle.sparkle {
+      right: 3.5%;
+      top: 46%;
+      font-size: 22px;
+      color: #d9a74a;
+    }
+
+    .scrapbook-doodle.heart {
+      right: 6%;
+      bottom: 10%;
+      font-size: 20px;
+      color: #b5ae9e;
+    }
+
+    .polaroid-card {
+      position: absolute;
+      width: clamp(142px, 13.8vw, 204px);
+      background: #ffffff;
+      padding: 10px 10px 13px;
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.13), 0 2px 6px rgba(0, 0, 0, 0.07);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      will-change: transform;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .polaroid-card.is-dragging {
+      cursor: grabbing;
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.24), 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .polaroid-heart {
+      position: absolute;
+      top: -11px;
+      right: -10px;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 5px rgba(200, 20, 60, 0.35));
+      z-index: 3;
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      overflow: hidden;
+      border-radius: 3px;
+      background: #f0ece3;
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(16px, 1.45vw, 21px);
+      font-weight: 600;
+      color: #3a352f;
+      text-align: center;
+      margin-top: 8px;
+      line-height: 1.1;
+      pointer-events: none;
+    }
+
+    /* Moving & clickable butterflies */
+    .butterfly {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 58px;
+      height: 58px;
+      cursor: pointer;
+      z-index: 5000;
+      padding: 6px;
+      touch-action: manipulation;
+      will-change: transform;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.14));
+      transition: filter 0.2s ease;
+    }
+
+    .butterfly:hover {
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.25)) brightness(1.06);
+    }
+
+    .butterfly svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    .butterfly .wing-l {
+      transform-origin: 50% 50%;
+      animation: flapLeft 0.36s ease-in-out infinite alternate;
+    }
+
+    .butterfly .wing-r {
+      transform-origin: 50% 50%;
+      animation: flapRight 0.36s ease-in-out infinite alternate;
+    }
+
+    @keyframes flapLeft {
+      from {
+        transform: scaleX(1) skewY(0deg);
+      }
+
+      to {
+        transform: scaleX(0.32) skewY(4deg);
+      }
+    }
+
+    @keyframes flapRight {
+      from {
+        transform: scaleX(1) skewY(0deg);
+      }
+
+      to {
+        transform: scaleX(0.32) skewY(-4deg);
+      }
+    }
+
+    /* tip + reset along the bottom of the scrapbook */
+    .scrapbook-tip {
+      position: absolute;
+      left: 50%;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 6000;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(60, 50, 30, 0.12);
+      font-family: 'Caveat', cursive;
+      font-size: 17px;
+      font-weight: 600;
+      color: #5b5247;
+      white-space: nowrap;
+      transition: opacity 0.6s ease;
+    }
+
+    .scrapbook-tip.is-faded .scrapbook-tip-text {
+      opacity: 0;
+      width: 0;
+      overflow: hidden;
+      margin-right: -12px;
+    }
+
+    .scrapbook-tip-text {
+      transition: opacity 0.6s ease;
+    }
+
+    .scrapbook-reset {
+      border: none;
+      background: #3a352f;
+      color: #f3efe8;
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .scrapbook-reset:hover {
+      background: #000;
+    }
+
+    .scrapbook-reset:focus-visible,
+    .butterfly:focus-visible,
+    .butterfly-card-close:focus-visible {
+      outline: 2px solid #2589e8;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 768px) {
+      .scrapbook-tip {
+        font-size: 15px;
+        padding-left: 12px;
+        gap: 8px;
+      }
+    }
+
+    /* Butterfly dark wavy message card */
+    .butterfly-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 7000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(25, 22, 18, 0.45);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+      padding: 20px;
+    }
+
+    .butterfly-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .butterfly-card {
+      background: #211f1d;
+      color: #f3efe8;
+      padding: 18px 26px 28px;
+      max-width: 390px;
+      width: 100%;
+      text-align: left;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.45);
+      transform: scale(0.92) translateY(8px);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      /* Subtle wavy top & bottom edges */
+      --wavy-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,3 Q4,0 8,3 T16,3 T24,3 T32,3 T40,3 T48,3 T56,3 T64,3 T72,3 T80,3 T88,3 T96,3 T100,3 L100,97 Q96,100 92,97 T84,97 T76,97 T68,97 T60,97 T52,97 T44,97 T36,97 T28,97 T20,97 T12,97 T4,97 T0,97 Z' fill='black'/%3E%3C/svg%3E");
+      -webkit-mask-image: var(--wavy-mask);
+      mask-image: var(--wavy-mask);
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+    }
+
+    .butterfly-modal.is-open .butterfly-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .butterfly-card-top {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 4px;
+    }
+
+    .butterfly-card-close {
+      background: none;
+      border: none;
+      color: #9c958c;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      padding: 2px 4px;
+      transition: color 0.2s ease;
+    }
+
+    .butterfly-card-close:hover {
+      color: #f3efe8;
+    }
+
+    .butterfly-card-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: #c89a5b;
+      margin-bottom: 8px;
+    }
+
+    .butterfly-card-divider {
+      height: 1px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      margin-bottom: 16px;
+    }
+
+    .butterfly-card-msg {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: #f3efe8;
+      font-weight: 400;
+    }
+
+    @media (max-width: 768px) {
+      .polaroid-card {
+        width: clamp(94px, 26vw, 126px);
+        padding: 6px 6px 8px;
+        border-radius: 6px;
+      }
+
+      .polaroid-heart {
+        width: 20px;
+        height: 20px;
+        top: -7px;
+        right: -6px;
+      }
+
+      .polaroid-caption {
+        font-size: 13px;
+        margin-top: 4px;
+      }
+
+      .butterfly {
+        width: 48px;
+        height: 48px;
+      }
+
+      .butterfly-card {
+        max-width: 330px;
+        padding: 16px 22px 24px;
+      }
+
+      .butterfly-card-msg {
+        font-size: 15px;
+      }
+    }
+
+    /* ===== SECTION 4 — Message / Quote ===== */
+    .message-section {
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .msg-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.48;
+      filter: none;
+      transform: none;
+    }
+
+    .msg-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.72) 100%);
+    }
+
+    .msg-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 500px;
+    }
+
+    .msg-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      animation: float-icon 3s ease-in-out infinite;
+    }
+
+    @keyframes float-icon {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .msg-heading {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+    .msg-heading span {
+      color: #f0a83c;
+    }
+
+    .msg-bee {
+      display: inline-block;
+      height: 1.08em;
+      width: auto;
+      vertical-align: -0.15em;
+      margin-right: 0.04em;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+      animation: bee-buzz 2.8s ease-in-out infinite;
+    }
+
+    @keyframes bee-buzz {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-3deg);
+      }
+
+      50% {
+        transform: translateY(-5px) rotate(3deg);
+      }
+    }
+
+    .msg-body {
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.75);
+      max-width: 420px;
+      margin: 0 auto 2rem;
+    }
+
+    .msg-signature {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #f0a83c;
+      opacity: 0.7;
+    }
+
+    /* ===== SECTION 4 — Brush Reveal Card ===== */
+    .reveal-section {
+      position: relative;
+      background: #faf7f2;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .reveal-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      pointer-events: none;
+    }
+
+    .reveal-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      cursor: none;
+      touch-action: pan-y;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .msg-icon,
+      .msg-bee,
+      .scroll-hint-arrow {
+        animation: none !important;
+      }
+
+      .butterfly .wing-l,
+      .butterfly .wing-r {
+        animation-duration: 1.4s;
+      }
+
+      #main-scroll-container {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ---- scroll hint ---- */
+    .scroll-hint {
+      position: absolute;
+      /* sits just above the music player in section 1 */
+      bottom: calc(max(16px, env(safe-area-inset-bottom)) + 96px);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+      z-index: 30;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .scroll-hint.is-visible {
+      opacity: 1;
+    }
+
+    .scroll-hint-arrow {
+      width: 1px;
+      height: 26px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.85), transparent);
+      animation: arrow-bounce 1.5s ease-in-out infinite;
+      transform-origin: top;
+    }
+
+    @keyframes arrow-bounce {
+
+      0%,
+      100% {
+        transform: scaleY(1);
+      }
+
+      50% {
+        transform: scaleY(0.6);
+      }
+    }
+
+    /* ---- stars particle ---- */
+    .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle var(--d) ease-in-out infinite var(--delay);
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: 0.1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.8;
+        transform: scale(1.5);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="main-scroll-container">
+
+    <!-- SECTION 1: Birthday Intro Reveal (iframe) -->
+    <section id="section-1">
+      <iframe src="birthday.html" title="Birthday Reveal" allow="autoplay"></iframe>
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+        <span>scroll</span>
+        <span class="scroll-hint-arrow"></span>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Birthday Spiral -->
+    <section id="section-2" class="hero-section">
+
+      <!-- top-left date -->
+      <div class="hero-date-label">OCT 11</div>
+
+      <!-- left text -->
+      <div class="hero-left">
+        <div class="hero-text-happy">Happy</div>
+        <div class="hero-text-birthday">Birthday</div>
+        <div class="hero-text-sweety">GWEN STACY</div>
+        <div class="hero-divider"></div>
+        <p class="hero-desc">Wishing you a day filled with love, laughter, and all the happiness your heart can hold.
+          May this year bring you endless joy and unforgettable memories. Happy Birthday!</p>
+      </div>
+
+      <!-- full-screen flowing S-curve spiral photo collage -->
+      <div class="hero-right" id="spiralArea"></div>
+
+      <!-- bottom-right stamp -->
+      <a class="hero-made-for" href="https://www.instagram.com/e.g.dont.know?utm_source=qr" target="_blank"
+        rel="noopener noreferrer">MADE BY DON'T KNOW</a>
+
+    </section>
+
+    <!-- SECTION 3: Polaroid Scrapbook & Interactive Butterflies -->
+    <section id="section-3" class="gallery-section">
+      <div class="scrapbook-board" id="scrapbookBoard">
+        <span class="scrapbook-doodle sparkle">✦</span>
+        <span class="scrapbook-doodle heart">♡</span>
+      </div>
+
+      <div class="scrapbook-tip" id="scrapbookTip">
+        <span class="scrapbook-tip-text">drag the photos · tap the butterflies</span>
+        <button class="scrapbook-reset" id="scrapbookReset" type="button">↺ reset</button>
+      </div>
+
+      <div class="butterfly-modal" id="butterflyModal" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-labelledby="butterflyNum">
+        <div class="butterfly-card">
+          <div class="butterfly-card-top">
+            <button class="butterfly-card-close" id="butterflyClose" type="button">close</button>
+          </div>
+          <div class="butterfly-card-num" id="butterflyNum">N°01</div>
+          <div class="butterfly-card-divider"></div>
+          <p class="butterfly-card-msg" id="butterflyMsg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Brush Reveal Card -->
+    <section id="section-4" class="reveal-section">
+      <img class="reveal-bg-img" src="images/reveal-bg.jpg" alt="Birthday Girl Gwen Stacy">
+      <canvas class="reveal-canvas" id="revealCanvas"></canvas>
+    </section>
+
+    <!-- SECTION 5: iMessage-style finale (iframe) -->
+    <section id="section-5">
+      <iframe src="last.html" title="Birthday Finale Message" loading="lazy"></iframe>
+    </section>
+
+    <!-- SECTION 6: Closing card -->
+    <section id="section-6" class="message-section">
+      <img class="msg-bg-photo" src="images/duck-bg.jpg" alt="">
+      <div class="msg-vignette"></div>
+      <div class="msg-content">
+        <span class="msg-icon">🌸</span>
+        <h2 class="msg-heading">You're <span>20</span><br>& <img class="msg-bee" src="images/bee.png" alt="bee">-utiful
+        </h2>
+        <p class="msg-body">
+          Another year of life, laughter, and unforgettable moments.<br>
+          May this new chapter bring you all the joy, love, and adventures your heart desires.<br>
+          The best is always yet to come.
+        </p>
+        <div class="msg-signature">11 · 10 · 2006 — with love ♥</div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ===== SECTION 2: Flowing S-Curve Loop Photo Collage =====
+    (function () {
+      const area = document.getElementById('spiralArea');
+      if (!area) return;
+
+      const PHOTOS = Array.from({ length: 12 }, (_, i) => `images/thumb/photo (${i + 1}).jpeg`);
+      const REPEAT = 2;
+      const CHIP_COUNT = PHOTOS.length * REPEAT; // 24 items, matching referral
+      const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const BASE_SPEED = REDUCED ? 0 : 0.00005; // 5% of path per second
+      const HOVER_SPEED = BASE_SPEED * 0.05;
+
+      const VB_W = 996;
+      const VB_H = 330;
+      const PATH_D = "M1 209.434C58.5872 255.935 387.926 325.938 482.583 209.434C600.905 63.8051 525.516 -43.2211 427.332 19.9613C329.149 83.1436 352.902 242.723 515.041 267.302C644.752 286.966 943.56 181.94 995 156.5";
+
+      const stage = document.createElement('div');
+      stage.className = 'spiral-stage';
+      area.appendChild(stage);
+
+      // Hidden SVG path used solely to sample arc length for drag direction
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${VB_W} ${VB_H}`);
+      svg.setAttribute('width', String(VB_W));
+      svg.setAttribute('height', String(VB_H));
+      svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;';
+      const pathEl = document.createElementNS(svgNS, 'path');
+      pathEl.setAttribute('d', PATH_D);
+      pathEl.setAttribute('fill', 'none');
+      svg.appendChild(pathEl);
+      stage.appendChild(svg);
+
+      const pathTotalLen = pathEl.getTotalLength() || 1400;
+
+      // Precompute GPU-friendly arc-length LUT (x, y, tangent angle)
+      const LUT_N = 512;
+      const lut = new Array(LUT_N + 1);
+      for (let i = 0; i <= LUT_N; i++) {
+        const d = (i / LUT_N) * pathTotalLen;
+        const pt = pathEl.getPointAtLength(d);
+        const pPrev = pathEl.getPointAtLength(Math.max(0, d - 1.5));
+        const pNext = pathEl.getPointAtLength(Math.min(pathTotalLen, d + 1.5));
+        const angle = Math.atan2(pNext.y - pPrev.y, pNext.x - pPrev.x) * (180 / Math.PI);
+        lut[i] = { x: pt.x, y: pt.y, angle };
+      }
+
+      function sampleLUT(u) {
+        const fIdx = u * LUT_N;
+        const i0 = Math.floor(fIdx) % LUT_N;
+        const i1 = i0 + 1;
+        const t = fIdx - Math.floor(fIdx);
+        const a = lut[i0];
+        const b = lut[i1];
+        let da = b.angle - a.angle;
+        if (da > 180) da -= 360;
+        if (da < -180) da += 360;
+        return {
+          x: a.x + (b.x - a.x) * t,
+          y: a.y + (b.y - a.y) * t,
+          angle: a.angle + da * t
+        };
+      }
+
+      let stageScale = 1;
+      let chipHalfW = 28;
+      let chipHalfH = 28;
+      function updateStageScale() {
+        const w = area.clientWidth;
+        const h = area.clientHeight;
+        if (w < 1 || h < 1) return;
+        stageScale = w / VB_W;
+        const ty = (h - VB_H * stageScale) / 2;
+        stage.style.transform = `translate(0px, ${ty}px) scale(${stageScale})`;
+        const isMobile = window.innerWidth <= 768;
+        chipHalfW = isMobile ? 37 : 28;
+        chipHalfH = isMobile ? 34 : 28;
+      }
+      updateStageScale();
+      window.addEventListener('resize', updateStageScale);
+
+      let hoveredIndex = -1;
+      const chips = [];
+      const lastZ = new Int16Array(CHIP_COUNT).fill(-1);
+      for (let i = 0; i < CHIP_COUNT; i++) {
+        const chip = document.createElement('div');
+        chip.className = 'spiral-photo';
+        const img = document.createElement('img');
+        img.src = PHOTOS[i % PHOTOS.length];
+        img.alt = `Memory ${(i % PHOTOS.length) + 1}`;
+        img.decoding = 'async';
+        img.draggable = false;
+        chip.appendChild(img);
+
+        chip.addEventListener('mouseenter', () => { hoveredIndex = i; });
+        chip.addEventListener('mouseleave', () => { if (hoveredIndex === i) hoveredIndex = -1; });
+
+        stage.appendChild(chip);
+        chips.push(chip);
+      }
+
+      // Interactive drag + momentum state (left-to-right / right-to-left)
+      let offset = 0;
+      let velocity = 0;
+      let currentSpeed = BASE_SPEED;
+      let isDragging = false;
+      let lastPtrX = 0;
+      let lastPtrY = 0;
+      let lastPtrTime = 0;
+      let activePointerId = null;
+
+      area.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        activePointerId = e.pointerId;
+        isDragging = true;
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+        lastPtrTime = performance.now();
+        velocity = 0;
+        area.classList.add('is-dragging');
+        if (e.pointerType === 'mouse') {
+          area.setPointerCapture(e.pointerId);
+        }
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging || e.pointerId !== activePointerId) return;
+        const now = performance.now();
+        const dt = Math.max(1, now - lastPtrTime);
+        const dx = e.clientX - lastPtrX;
+        const dy = e.clientY - lastPtrY;
+        const dist = Math.hypot(dx, dy);
+        const signed = dx >= 0 ? dist : -dist;
+        const deltaU = (signed * 0.8) / (pathTotalLen * stageScale || 1);
+
+        offset = ((offset + deltaU) % 1 + 1) % 1;
+        velocity = deltaU / dt;
+
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+        lastPtrTime = now;
+      });
+
+      function endDrag(e) {
+        if (!isDragging || e.pointerId !== activePointerId) return;
+        isDragging = false;
+        activePointerId = null;
+        area.classList.remove('is-dragging');
+        if (performance.now() - lastPtrTime > 80) {
+          velocity = 0;
+        }
+      }
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      let lastTime = null;
+      let rafId = null;
+      let running = false;
+
+      function step(ts) {
+        if (!running) return;
+        if (lastTime !== null) {
+          const dt = Math.min(50, ts - lastTime);
+          if (!isDragging) {
+            if (Math.abs(velocity) > 0.000002) {
+              offset = ((offset + velocity * dt) % 1 + 1) % 1;
+              velocity *= Math.pow(0.96, dt / 16.67);
+            } else {
+              velocity = 0;
+              const targetSpeed = hoveredIndex === -1 ? BASE_SPEED : HOVER_SPEED;
+              currentSpeed += (targetSpeed - currentSpeed) * (1 - Math.pow(0.88, dt / 16.67));
+              offset = (offset + dt * currentSpeed) % 1;
+            }
+          }
+        }
+        lastTime = ts;
+
+        const spacing = 1 / CHIP_COUNT;
+        for (let i = 0; i < CHIP_COUNT; i++) {
+          const chip = chips[i];
+          const u = (((offset + i * spacing) % 1) + 1) % 1;
+          const pt = sampleLUT(u);
+          chip.style.transform = `translate3d(${(pt.x - chipHalfW).toFixed(2)}px, ${(pt.y - chipHalfH).toFixed(2)}px, 0) rotate(${pt.angle.toFixed(2)}deg)`;
+          const z = Math.floor(1 + u * 10);
+          if (lastZ[i] !== z) {
+            lastZ[i] = z;
+            chip.style.zIndex = String(z);
+          }
+        }
+
+        rafId = requestAnimationFrame(step);
+      }
+
+      const section2 = document.getElementById('section-2');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            if (!running) {
+              running = true;
+              lastTime = null;
+              rafId = requestAnimationFrame(step);
+            }
+          } else {
+            running = false;
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            lastTime = null;
+          }
+        });
+      }, { threshold: 0.15 });
+      if (section2) obs.observe(section2);
+    })();
+
+    // ===== SECTION 3: Draggable Polaroids + Moving Clickable Butterflies =====
+    (function () {
+      const board = document.getElementById('scrapbookBoard');
+      const modal = document.getElementById('butterflyModal');
+      const modalNum = document.getElementById('butterflyNum');
+      const modalMsg = document.getElementById('butterflyMsg');
+      const modalClose = document.getElementById('butterflyClose');
+      if (!board) return;
+
+      const POLAROIDS = [
+        { src: 'images/mid/photo (1).jpeg', caption: 'Cutie 🥺', dx: 0.045, dy: 0.055, mx: 0.04, my: 0.04, rot: -6 },
+        { src: 'images/mid/photo (2).jpeg', caption: 'Baddie 😎', dx: 0.255, dy: 0.075, mx: 0.36, my: 0.06, rot: 5 },
+        { src: 'images/mid/photo (3).jpeg', caption: 'Always You 🫶', dx: 0.445, dy: 0.055, mx: 0.67, my: 0.04, rot: 2 },
+        { src: 'images/mid/photo (4).jpeg', caption: 'Pretty ✨', dx: 0.610, dy: 0.025, mx: 0.05, my: 0.28, rot: -3 },
+        { src: 'images/mid/photo (5).jpeg', caption: 'Angel 🪽', dx: 0.790, dy: 0.110, mx: 0.37, my: 0.29, rot: 7 },
+        { src: 'images/mid/photo (6).jpeg', caption: 'My Love 🤍', dx: 0.025, dy: 0.475, mx: 0.68, my: 0.27, rot: 4 },
+        { src: 'images/mid/photo (7).jpeg', caption: 'Beautiful 🌸', dx: 0.195, dy: 0.540, mx: 0.05, my: 0.52, rot: -7 },
+        { src: 'images/mid/photo (8).jpeg', caption: 'Sunshine ☀️', dx: 0.385, dy: 0.495, mx: 0.37, my: 0.53, rot: -4 },
+        { src: 'images/mid/photo (9).jpeg', caption: 'Dream Girl 💫', dx: 0.570, dy: 0.560, mx: 0.67, my: 0.52, rot: 5 },
+        { src: 'images/mid/photo (10).jpeg', caption: 'Queen 👑', dx: 0.745, dy: 0.550, mx: 0.36, my: 0.71, rot: -5 }
+      ];
+
+      let topZ = 20;
+      const cards = [];
+
+      POLAROIDS.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid-card';
+        card.style.zIndex = String(10 + idx);
+
+        card.innerHTML = `
+          <svg class="polaroid-heart" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="hg${idx}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff6b8b"/>
+                <stop offset="55%" stop-color="#ff2a55"/>
+                <stop offset="100%" stop-color="#d60f3a"/>
+              </linearGradient>
+            </defs>
+            <path d="M16 28.5C16 28.5 4 20.4 4 11.6C4 7.5 7.2 4.5 11 4.5C13.4 4.5 15.3 5.8 16 7.4C16.7 5.8 18.6 4.5 21 4.5C24.8 4.5 28 7.5 28 11.6C28 20.4 16 28.5 16 28.5Z" fill="url(#hg${idx})"/>
+            <ellipse cx="10.5" cy="9.5" rx="2.3" ry="1.2" transform="rotate(-28 10.5 9.5)" fill="rgba(255,255,255,0.45)"/>
+          </svg>
+          <div class="polaroid-img-wrap">
+            <img src="${item.src}" alt="${item.caption}" draggable="false" decoding="async">
+          </div>
+          <div class="polaroid-caption">${item.caption}</div>
+        `;
+
+        const state = {
+          el: card,
+          item,
+          x: 0,
+          y: 0,
+          vx: 0,
+          vy: 0,
+          rot: item.rot,
+          dragged: false,
+          isDragging: false
+        };
+        cards.push(state);
+        board.appendChild(card);
+
+        // Pointer drag + sliding momentum (supports mouse + finger touch on mobile)
+        let activePtr = null;
+        let startClientX = 0;
+        let startClientY = 0;
+        let startCardX = 0;
+        let startCardY = 0;
+        let lastMoveX = 0;
+        let lastMoveY = 0;
+        let lastMoveT = 0;
+
+        card.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          e.stopPropagation();
+          activePtr = e.pointerId;
+          card.setPointerCapture(e.pointerId);
+          topZ += 1;
+          card.style.zIndex = String(topZ);
+          card.classList.add('is-dragging');
+
+          startClientX = e.clientX;
+          startClientY = e.clientY;
+          lastMoveX = e.clientX;
+          lastMoveY = e.clientY;
+          lastMoveT = performance.now();
+          startCardX = state.x;
+          startCardY = state.y;
+          state.vx = 0;
+          state.vy = 0;
+          state.dragged = true;
+          state.isDragging = true;
+
+          card.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) rotate(${state.rot}deg) scale(1.06)`;
+        });
+
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerId !== activePtr) return;
+          const now = performance.now();
+          const dt = Math.max(0.004, (now - lastMoveT) / 1000);
+          const dx = e.clientX - startClientX;
+          const dy = e.clientY - startClientY;
+          const maxW = Math.max(0, board.clientWidth - card.offsetWidth);
+          const maxH = Math.max(0, board.clientHeight - card.offsetHeight);
+
+          state.vx = ((e.clientX - lastMoveX) / dt) * 0.45;
+          state.vy = ((e.clientY - lastMoveY) / dt) * 0.45;
+          lastMoveX = e.clientX;
+          lastMoveY = e.clientY;
+          lastMoveT = now;
+
+          state.x = startCardX + dx;
+          state.y = startCardY + dy;
+          card.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) rotate(${state.rot}deg) scale(1.06)`;
+        });
+
+        function releaseCard(e) {
+          if (e.pointerId !== activePtr) return;
+          activePtr = null;
+          state.isDragging = false;
+          card.classList.remove('is-dragging');
+          if (performance.now() - lastMoveT > 80) {
+            state.vx = 0;
+            state.vy = 0;
+          }
+          card.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) rotate(${state.rot}deg) scale(1)`;
+        }
+        card.addEventListener('pointerup', releaseCard);
+        card.addEventListener('pointercancel', releaseCard);
+      });
+
+      function layoutCards(forceReset) {
+        const W = board.clientWidth;
+        const H = board.clientHeight;
+        if (W < 1 || H < 1) return;
+        const isMobile = W <= 768;
+        cards.forEach((c) => {
+          if (!c.dragged || forceReset) {
+            c.x = (isMobile ? c.item.mx : c.item.dx) * W;
+            c.y = (isMobile ? c.item.my : c.item.dy) * H;
+          }
+          c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) rotate(${c.rot}deg) scale(1)`;
+        });
+      }
+      layoutCards(true);
+      window.addEventListener('resize', () => layoutCards(false));
+
+      const tip = document.getElementById('scrapbookTip');
+      function dismissTip() { if (tip) tip.classList.add('is-faded'); }
+      board.addEventListener('pointerdown', (e) => { if (e.target.closest('.polaroid-card')) dismissTip(); }, true);
+      const resetBtn = document.getElementById('scrapbookReset');
+      if (resetBtn) resetBtn.addEventListener('click', () => {
+        cards.forEach((c) => { c.vx = 0; c.vy = 0; c.dragged = false; });
+        layoutCards(true);
+      });
+
+      // ---- Butterflies: moving + clickable message ----
+      const BUTTERFLIES = [
+        { num: 'N°01', color: '#a87c9f', x: 0.16, y: 0.24, vx: 0.035, vy: 0.022, msg: 'Har khushi adhoori lagti hai jab tak tumhare chehre par wo pyari si smile na ho. ✨' },
+        { num: 'N°02', color: '#7892b5', x: 0.31, y: 0.43, vx: -0.028, vy: 0.030, msg: 'Is butterfly ki tarah meri har khushi ka raasta bhi aakhir tum tak hi aakar rukta hai. 🫶' },
+        { num: 'N°03', color: '#7ea68a', x: 0.50, y: 0.44, vx: 0.032, vy: -0.025, msg: 'Tumhari hansi meri sabse favourite awaaz hai, hamesha aise hi muskurati rehna. 🌸' },
+        { num: 'N°04', color: '#c4a668', x: 0.61, y: 0.45, vx: -0.030, vy: -0.028, msg: 'Happy 20th Birthday! Aaj ka din sirf aur sirf tumhare naam hai, my sunshine. ☀️' },
+        { num: 'N°05', color: '#c98888', x: 0.77, y: 0.53, vx: 0.026, vy: 0.032, msg: 'Zindagi ke har mod par bas tumhara saath chahiye, today, tomorrow, always. 🤍' }
+      ];
+
+      let lastFocus = null;
+      function openButterflyMessage(num, msg) {
+        lastFocus = document.activeElement;
+        modalNum.textContent = num;
+        modalMsg.textContent = msg;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        // the card fades in via a visibility transition, so wait a beat before focusing
+        setTimeout(() => modalClose.focus({ preventScroll: true }), 60);
+        dismissTip();
+      }
+      function closeButterflyMessage() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeButterflyMessage();
+      });
+      modalClose.addEventListener('click', closeButterflyMessage);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeButterflyMessage();
+      });
+
+      const bfNodes = BUTTERFLIES.map((b, idx) => {
+        const el = document.createElement('div');
+        el.className = 'butterfly';
+        el.setAttribute('role', 'button');
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('aria-label', 'Click butterfly for a message');
+        el.innerHTML = `
+          <svg viewBox="0 0 60 60">
+            <g class="wing-l" fill="${b.color}" fill-opacity="0.72">
+              <path d="M30 28 C20 12, 4 14, 7 27 C9 34, 21 35, 30 31 Z"/>
+              <path d="M30 32 C22 34, 11 40, 14 48 C17 53, 27 46, 30 35 Z"/>
+            </g>
+            <g class="wing-r" fill="${b.color}" fill-opacity="0.72">
+              <path d="M30 28 C40 12, 56 14, 53 27 C51 34, 39 35, 30 31 Z"/>
+              <path d="M30 32 C38 34, 49 40, 46 48 C43 53, 33 46, 30 35 Z"/>
+            </g>
+            <rect x="28.6" y="21" width="2.8" height="19" rx="1.4" fill="#4f4942"/>
+            <path d="M29 21 Q25 14 22 15 M31 21 Q35 14 38 15" stroke="#4f4942" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          </svg>
+        `;
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openButterflyMessage(b.num, b.msg);
+        });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openButterflyMessage(b.num, b.msg);
+          }
+        });
+        board.appendChild(el);
+        return {
+          el,
+          x: b.x,
+          y: b.y,
+          vx: b.vx,
+          vy: b.vy,
+          phase: idx * 1.4
+        };
+      });
+
+      let bfLast = null;
+      let bfRaf = null;
+      let bfRunning = false;
+
+      function animateButterflies(ts) {
+        if (!bfRunning) return;
+        const dt = bfLast ? Math.min(0.05, (ts - bfLast) / 1000) : 0.016;
+        bfLast = ts;
+
+        const W = board.clientWidth;
+        const H = board.clientHeight;
+        if (W > 0 && H > 0) {
+          // Only slide a polaroid when the user flings/slides it;
+          // if slid off any edge (left, right, top, bottom), let it go without bouncing or wrapping back
+          cards.forEach((c) => {
+            if (c.isDragging) return;
+            if (Math.abs(c.vx) < 0.5 && Math.abs(c.vy) < 0.5) {
+              c.vx = 0;
+              c.vy = 0;
+              return;
+            }
+            const cardW = c.el.offsetWidth || 140;
+            const cardH = c.el.offsetHeight || 160;
+
+            c.x += c.vx * dt;
+            c.y += c.vy * dt;
+
+            // Smooth friction so the slid card glides and comes to rest
+            const damping = Math.pow(0.06, dt);
+            c.vx *= damping;
+            c.vy *= damping;
+
+            // Stop once completely off-screen on any side
+            if (c.x < -cardW - 40 || c.x > W + 40 || c.y < -cardH - 40 || c.y > H + 40) {
+              c.vx = 0;
+              c.vy = 0;
+            }
+
+            c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) rotate(${c.rot}deg) scale(1)`;
+          });
+
+          // Butterflies wandering animation
+          bfNodes.forEach((b) => {
+            b.phase += dt * 1.8;
+            b.x += (b.vx + Math.sin(b.phase) * 0.015) * dt;
+            b.y += (b.vy + Math.cos(b.phase * 1.3) * 0.015) * dt;
+
+            if (b.x < 0.05) { b.x = 0.05; b.vx = Math.abs(b.vx); }
+            if (b.x > 0.92) { b.x = 0.92; b.vx = -Math.abs(b.vx); }
+            if (b.y < 0.06) { b.y = 0.06; b.vy = Math.abs(b.vy); }
+            if (b.y > 0.88) { b.y = 0.88; b.vy = -Math.abs(b.vy); }
+
+            const px = b.x * W;
+            const py = b.y * H;
+            const heading = Math.atan2(b.vy, b.vx) * 180 / Math.PI + 90;
+            const tilt = Math.sin(b.phase * 2) * 10;
+            b.el.style.transform = `translate3d(${px - 29}px, ${py - 29}px, 0) rotate(${heading * 0.25 + tilt}deg)`;
+          });
+        }
+        bfRaf = requestAnimationFrame(animateButterflies);
+      }
+
+      const sec3 = document.getElementById('section-3');
+      const bfObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (!bfRunning) {
+              bfRunning = true;
+              bfLast = null;
+              bfRaf = requestAnimationFrame(animateButterflies);
+            }
+          } else {
+            bfRunning = false;
+            if (bfRaf) { cancelAnimationFrame(bfRaf); bfRaf = null; }
+            bfLast = null;
+          }
+        });
+      }, { threshold: 0.15 });
+      if (sec3) bfObs.observe(sec3);
+    })();
+
+    // ===== SECTION 4: Brush Reveal Card =====
+    (function () {
+      const canvas = document.getElementById('revealCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const MASK_COLOR = [252, 250, 248];
+      const BRUSH_SIZE = 140;
+      const LIFETIME = 900;
+      const R_START = 10;
+      const R_VARY = 0.45;
+      const STAMP_STEP = 10;
+      const MAX_STAMPS = 200;
+      const SEGMENTS = 36;
+      const WOBBLE = [0.14, 0.08, 0.05];
+      const GRAD_INNER = 0.2;
+      const GRAD_STOPS = [0.95, 0.88, 0];
+
+      let stamps = [];
+      let animating = false;
+      let lastPos = null;
+      let size = { w: 0, h: 0 };
+
+      function drawHeart(c, x, y, sz, rot) {
+        c.save();
+        c.translate(x, y);
+        if (rot) c.rotate(rot);
+        c.beginPath();
+        const top = -0.38 * sz;
+        const bot = 0.42 * sz;
+        const dip = -0.12 * sz;
+        const w = 0.52 * sz;
+        c.moveTo(0, bot);
+        c.bezierCurveTo(-(0.9 * w), 0.3 * bot, -(1.05 * w), top + 0.12 * sz, -(0.52 * w), top);
+        c.bezierCurveTo(-(0.22 * w), top, 0, dip - 0.05 * sz, 0, dip);
+        c.bezierCurveTo(0, dip - 0.05 * sz, 0.22 * w, top, 0.52 * w, top);
+        c.bezierCurveTo(1.05 * w, top + 0.12 * sz, 0.9 * w, 0.3 * bot, 0, bot);
+        c.closePath();
+        c.fill();
+        c.restore();
+      }
+
+      function drawMaskText(c, w, h) {
+        const cx = w / 2;
+        const cy = h / 2;
+        c.save();
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+
+        const titleSize = Math.max(48, Math.min(Math.round(0.088 * w), Math.round(0.15 * h), 125));
+        const scriptSize = Math.max(24, Math.min(Math.round(0.38 * titleSize), 46));
+        const subSize = Math.max(15, Math.min(Math.round(0.22 * titleSize), 23));
+
+        c.font = `400 ${scriptSize}px 'Great Vibes', 'Caveat', cursive`;
+        c.fillStyle = '#b5873e';
+        if ('letterSpacing' in c) c.letterSpacing = '0px';
+        const scriptY = cy - 0.98 * titleSize;
+        const scriptText = 'Wishing you the best day';
+        c.fillText(scriptText, cx, scriptY);
+
+        const halfScriptW = c.measureText(scriptText).width / 2;
+        const heartOffset = Math.max(16, Math.round(0.52 * scriptSize));
+        const heartSize = Math.max(12, Math.round(0.46 * scriptSize));
+        c.fillStyle = '#c59a52';
+        drawHeart(c, cx - halfScriptW - heartOffset, scriptY, heartSize, -0.16);
+        drawHeart(c, cx + halfScriptW + heartOffset, scriptY, heartSize, 0.16);
+
+        c.font = `400 ${titleSize}px 'Playfair Display', Georgia, serif`;
+        c.fillStyle = '#18120c';
+        if ('letterSpacing' in c) c.letterSpacing = '-0.5px';
+        c.fillText('Happy Birthday', cx, cy);
+
+        const lineY = cy + 0.85 * titleSize;
+        const lineLen = Math.max(50, Math.min(0.22 * w, 160));
+        c.strokeStyle = 'rgba(175, 138, 78, 0.45)';
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(cx - lineLen - 18, lineY);
+        c.lineTo(cx - 18, lineY);
+        c.moveTo(cx + 18, lineY);
+        c.lineTo(cx + lineLen + 18, lineY);
+        c.stroke();
+
+        c.fillStyle = '#c59a52';
+        c.font = `${Math.max(12, Math.round(0.15 * titleSize))}px Georgia, serif`;
+        if ('letterSpacing' in c) c.letterSpacing = '0px';
+        c.fillText('♦', cx, lineY);
+
+        c.font = `400 ${subSize}px 'Lora', Georgia, serif`;
+        c.fillStyle = '#5c4935';
+        if ('letterSpacing' in c) c.letterSpacing = '0.6px';
+        const subY = lineY + Math.max(34, 0.38 * titleSize);
+        if (w < 600) {
+          c.fillText('To the one who makes life', cx, subY);
+          c.fillText('a little more beautiful, may this year', cx, subY + 1.45 * subSize);
+          c.fillText('bring you all the happiness your heart deserves.', cx, subY + 2.9 * subSize);
+        } else {
+          c.fillText('To the one who makes life a little more beautiful, may this year bring you all the happiness your heart deserves.', cx, subY);
+        }
+        c.restore();
+      }
+
+      function paintBase() {
+        const parent = canvas.parentElement;
+        if (!parent) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = parent.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        if (w < 1 || h < 1) return;
+        size = { w, h };
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        canvas.style.width = `${w}px`;
+        canvas.style.height = `${h}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = `rgb(${MASK_COLOR[0]},${MASK_COLOR[1]},${MASK_COLOR[2]})`;
+        ctx.fillRect(0, 0, w, h);
+        drawMaskText(ctx, w, h);
+      }
+
+      function drawStamp(x, y, radius, seed, alpha) {
+        const grad = ctx.createRadialGradient(x, y, radius * GRAD_INNER, x, y, radius);
+        grad.addColorStop(0, `rgba(0,0,0,${GRAD_STOPS[0] * alpha})`);
+        grad.addColorStop(0.5, `rgba(0,0,0,${GRAD_STOPS[1] * alpha})`);
+        grad.addColorStop(1, `rgba(0,0,0,${GRAD_STOPS[2] * alpha})`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        for (let i = 0; i <= SEGMENTS; i++) {
+          const a = (i / SEGMENTS) * Math.PI * 2;
+          const r = 0.78 + WOBBLE[0] * Math.sin(3 * a + seed) + WOBBLE[1] * Math.sin(5 * a + 2.1 * seed) + WOBBLE[2] * Math.sin(7 * a + 0.7 * seed);
+          const px = x + Math.cos(a) * radius * r;
+          const py = y + Math.sin(a) * radius * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function pushStamp(x, y) {
+        if (stamps.length >= MAX_STAMPS) stamps.shift();
+        stamps.push({
+          x,
+          y,
+          born: performance.now(),
+          seed: Math.random() * Math.PI * 2,
+          rmax: BRUSH_SIZE * (1 - R_VARY + Math.random() * R_VARY)
+        });
+      }
+
+      function addPoint(x, y) {
+        if (lastPos) {
+          const dx = x - lastPos.x;
+          const dy = y - lastPos.y;
+          const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / STAMP_STEP));
+          for (let i = 1; i <= steps; i++) {
+            pushStamp(lastPos.x + (dx * i) / steps, lastPos.y + (dy * i) / steps);
+          }
+        } else {
+          pushStamp(x, y);
+        }
+        lastPos = { x, y };
+      }
+
+      function renderLoop() {
+        const { w, h } = size;
+        const now = performance.now();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = `rgb(${MASK_COLOR[0]},${MASK_COLOR[1]},${MASK_COLOR[2]})`;
+        ctx.fillRect(0, 0, w, h);
+        drawMaskText(ctx, w, h);
+
+        ctx.globalCompositeOperation = 'destination-out';
+        for (let i = stamps.length - 1; i >= 0; i--) {
+          const t = (now - stamps[i].born) / LIFETIME;
+          if (t >= 1) {
+            stamps.splice(i, 1);
+            continue;
+          }
+          const ease = 1 - Math.pow(1 - t, 3);
+          const radius = R_START + (stamps[i].rmax - R_START) * ease;
+          const alpha = 1 - t * t;
+          drawStamp(stamps[i].x, stamps[i].y, radius, stamps[i].seed, alpha);
+        }
+
+        if (stamps.length) {
+          requestAnimationFrame(renderLoop);
+        } else {
+          animating = false;
+        }
+      }
+
+      function startLoop() {
+        if (!animating) {
+          animating = true;
+          requestAnimationFrame(renderLoop);
+        }
+      }
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      canvas.addEventListener('mouseenter', (e) => {
+        const p = getCoords(e);
+        lastPos = p;
+        addPoint(p.x, p.y);
+        startLoop();
+      });
+      canvas.addEventListener('mousemove', (e) => {
+        const p = getCoords(e);
+        addPoint(p.x, p.y);
+        startLoop();
+      });
+      canvas.addEventListener('mouseleave', () => { lastPos = null; });
+
+      canvas.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        const rect = canvas.getBoundingClientRect();
+        const p = { x: t.clientX - rect.left, y: t.clientY - rect.top };
+        lastPos = p;
+        addPoint(p.x, p.y);
+        startLoop();
+      }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        const rect = canvas.getBoundingClientRect();
+        addPoint(t.clientX - rect.left, t.clientY - rect.top);
+        startLoop();
+      }, { passive: true });
+      canvas.addEventListener('touchend', () => { lastPos = null; });
+
+      paintBase();
+      window.addEventListener('resize', paintBase);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(paintBase);
+      }
+    })();
+
+    // ===== Scroll hint: shown a few seconds after the number is revealed in section 1 =====
+    (function () {
+      const hint = document.getElementById('scrollHint');
+      const scroller = document.getElementById('main-scroll-container');
+      if (!hint || !scroller) return;
+      let shown = false;
+      window.addEventListener('message', (e) => {
+        if (!e.data || e.data.type !== 'dipti-revealed' || shown) return;
+        shown = true;
+        setTimeout(() => { if (scroller.scrollTop < 40) hint.classList.add('is-visible'); }, 3200);
+      });
+      scroller.addEventListener('scroll', () => {
+        if (scroller.scrollTop > 40) hint.classList.remove('is-visible');
+      }, { passive: true });
+    })();
+  </script>
+</body>
+
+</html>
